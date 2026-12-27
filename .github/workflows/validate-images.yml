@@ -1,0 +1,45 @@
+name: Validate README images
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that README images exist and SVGs are valid XML
+        shell: python
+        run: |
+          import pathlib, re, sys
+          import xml.etree.ElementTree as ET
+
+          readme = pathlib.Path("README.md").read_text(encoding="utf-8")
+          images = re.findall(r'<img\b[^>]*?\bsrc="([^"]+)"', readme)
+          images += re.findall(r'!\[[^\]]*\]\(([^)\s]+)', readme)
+          tracked = {p.as_posix() for p in pathlib.Path("assets").rglob("*") if p.is_file()}
+          errors = []
+
+          if not images:
+              errors.append("README.md has no images")
+          for image in images:
+              if image not in tracked:
+                  errors.append(f"{image}: not found in assets/")
+
+          for svg in sorted(p for p in tracked if p.endswith(".svg")):
+              try:
+                  root = ET.parse(svg).getroot()
+                  if root.tag != "{http://www.w3.org/2000/svg}svg":
+                      errors.append(f"{svg}: root element is not <svg>")
+              except ET.ParseError as error:
+                  errors.append(f"{svg}: invalid XML: {error}")
+
+          for error in errors:
+              print(f"::error::{error}")
+          if errors:
+              sys.exit(1)
+          print(f"{len(images)} README images found, all SVGs are valid XML")
