@@ -1,0 +1,58 @@
+name: Check README links
+
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  # Also run when this workflow changes, so it is tested before merging.
+  pull_request:
+    paths:
+      - .github/workflows/check-links.yml
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that README links respond
+        shell: python
+        run: |
+          import html, pathlib, re, sys, time
+          import urllib.request
+          from urllib.parse import urlsplit
+
+          # LinkedIn blocks automated requests.
+          EXCLUDED = ("linkedin.com",)
+
+          readme = pathlib.Path("README.md").read_text(encoding="utf-8")
+          links = re.findall(r'\bhref="(https?://[^"]+)"', readme)
+          links += re.findall(r'\]\((https?://[^)\s]+)', readme)
+          links = sorted({html.unescape(link) for link in links})
+
+          def excluded(link):
+              host = urlsplit(link).hostname or ""
+              return any(host == d or host.endswith("." + d) for d in EXCLUDED)
+
+          def check(link):
+              request = urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0 (README link check)"})
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(request, timeout=20) as response:
+                          print(f"{response.status} {link}")
+                          return None
+                  except (OSError, ValueError) as error:
+                      problem = error
+                      if attempt < 2:
+                          time.sleep(5)
+              return f"{link}: {problem}"
+
+          checked = [link for link in links if not excluded(link)]
+          errors = [e for e in map(check, checked) if e]
+          if not checked:
+              errors.append("README.md has no links to check")
+          for error in errors:
+              print(f"::error::{error}")
+          sys.exit(1 if errors else 0)
