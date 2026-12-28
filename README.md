@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://lusora.pt/?lang=en"><img src="assets/lusora.svg" width="50%" alt="Lusora: software, platforms and automation"></a><img src="assets/portfolio.svg" width="50%" alt="My portfolio: a 3D room with a robot inside"><br>
+  <a href="https://lusora.pt/?lang=en"><img src="assets/lusora.svg" width="50%" alt="Lusora: software, platforms and automation"></a><a href="https://ricardoaleluia.com"><img src="assets/portfolio.svg" width="50%" alt="My portfolio: a 3D room with a robot inside"></a><br>
   <a href="https://lusora.pt/servicos/plataformas-saas"><img src="assets/platforms.svg" width="33.33%" alt="Platforms: web apps, mobile apps and SaaS"></a><a href="https://lusora.pt/servicos/automatizacao-ia"><img src="assets/automation.svg" width="33.33%" alt="Automation: less manual work, systems in sync"></a><a href="https://lusora.pt/servicos/dados-dashboards"><img src="assets/dashboards.svg" width="33.33%" alt="Dashboards: reports and live metrics in one place"></a>
 </p>
 
