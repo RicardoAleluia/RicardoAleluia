@@ -4,8 +4,8 @@
 
 <p align="center">
   I founded <a href="https://lusora.pt/?lang=en">Lusora</a>, where we build custom software, platforms and automation<br>
-  for companies and public bodies. I look after its website and design system too.<br>
-  My own portfolio is a 3D room with a robot inside.
+  for companies and public bodies. Most of my work now is AI: agents that take on real tasks<br>
+  end to end, plugged into the tools and data a company already uses.
 </p>
 
 <p align="center">
