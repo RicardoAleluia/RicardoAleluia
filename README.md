@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://lusora.pt/?lang=en">lusora.pt</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/company/146639654/">Lusora on LinkedIn</a>
+  <a href="https://ricardoaleluia.com">ricardoaleluia.com</a> &nbsp;·&nbsp; <a href="https://lusora.pt/?lang=en">lusora.pt</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/company/146639654/">Lusora on LinkedIn</a>
 </p>
 
 <p align="center">
